@@ -142,6 +142,11 @@ export default function Home() {
   const [params, setParams] = useState<SimulationParams>(defaultParams());
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [showOnboard, setShowOnboard] = useState(true);
+
+  const dismissOnboard = () => {
+    setShowOnboard(false);
+  };
 
   const handleRun = () => {
     setIsAnimating(true);
@@ -293,6 +298,50 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {/* Onboarding Modal */}
+      {showOnboard && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-lg rounded-2xl bg-white p-8 shadow-2xl">
+            <div className="text-center">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                Simulación Digital
+              </h2>
+              <p className="mt-1 text-sm font-medium text-slate-500 uppercase tracking-wider">
+                Servicios en la Nube
+              </p>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <div className="rounded-xl bg-gradient-to-r from-blue-50 to-emerald-50 p-5 text-center">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  Autores
+                </p>
+                <div className="flex flex-col gap-2">
+                  <p className="text-xl font-bold text-slate-800">David Sanabria</p>
+                  <p className="text-xl font-bold text-slate-800">Julio Rodriguez</p>
+                  <p className="text-xl font-bold text-slate-800">Jose Rapalino</p>
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+                <p className="text-sm leading-relaxed text-slate-700">
+                  Este ejercicio simula <strong className="text-slate-900">20 peticiones</strong> que llegan a un servidor en la nube. Se generan números aleatorios con distribuciones <strong className="text-slate-900">Exponencial</strong> (tiempo entre llegadas), <strong className="text-slate-900">Normal</strong> (tiempo de procesamiento vía Box-Muller) y <strong className="text-slate-900">Uniforme</strong> (tamaño del paquete). El sistema simula una cola real: si el servidor está ocupado, la petición espera hasta ser atendida.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <Button
+                onClick={dismissOnboard}
+                className="w-full bg-slate-900 text-white hover:bg-slate-800 text-base py-3 h-auto"
+              >
+                Comenzar
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-6 py-8">
@@ -643,6 +692,20 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-6">
+          <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
+            <p className="text-sm text-slate-500">
+              Simulación Digital - Servicios en la Nube
+            </p>
+            <p className="text-sm font-medium text-slate-700">
+              David Sanabria · Julio Rodriguez · Jose Rapalino
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
